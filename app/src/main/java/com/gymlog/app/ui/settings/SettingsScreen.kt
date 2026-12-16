@@ -35,7 +35,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.GymLogDatabase
 import com.gymlog.app.data.backup.BackupService
 import com.gymlog.app.data.backup.DataReplaced
@@ -82,7 +84,7 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                backupErrorMessage(e)
+                localizedBackupErrorMessage(context, e)
             }
             busy = false
             message?.let { snackbar.showSnackbar(it) }
@@ -98,7 +100,10 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
             openForOverwrite { mode -> context.contentResolver.openOutputStream(uri, mode) }
                 ?.use { it.write(export.json.toByteArray()) }
                 ?: throw IOException("could not open $uri")
-            "Exported ${workoutCount(export.workoutCount)}"
+            context.getString(
+                R.string.settings_exported,
+                localizedWorkoutCount(context, export.workoutCount)
+            )
         }
     }
 
@@ -132,7 +137,7 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
         try {
             launch()
         } catch (_: ActivityNotFoundException) {
-            scope.launch { snackbar.showSnackbar("No file manager is available to pick a file.") }
+            scope.launch { snackbar.showSnackbar(context.getString(R.string.settings_no_file_manager)) }
         }
     }
 
@@ -142,10 +147,13 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack, enabled = !busy) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
             )
@@ -156,45 +164,52 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
             modifier = Modifier.padding(padding).padding(16.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Backup", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_backup_heading), style = MaterialTheme.typography.titleMedium)
             Text(
-                "Save all your exercises, workouts and history to a file, or restore from one. " +
-                    "Importing replaces everything on this device.",
+                stringResource(R.string.settings_backup_description),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Button(
                 onClick = { launchPicker { exportLauncher.launch(backupFileName(LocalDate.now())) } },
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Export data") }
+            ) { Text(stringResource(R.string.action_export_data)) }
             OutlinedButton(
                 // Some file managers label .json as text/plain or octet-stream.
                 onClick = { launchPicker { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) } },
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text("Import data") }
+            ) { Text(stringResource(R.string.action_import_data)) }
             if (busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            Text("GymLog $appVersion", style = MaterialTheme.typography.bodySmall)
+            Text(
+                stringResource(R.string.settings_app_version, appVersion),
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 
     pendingImport?.let { preview ->
         AlertDialog(
             onDismissRequest = { pendingImport = null; pickedUri = null },
-            title = { Text("Replace all data?") },
-            text = { Text(importConfirmText(preview)) },
+            title = { Text(stringResource(R.string.dialog_replace_data_title)) },
+            text = { Text(localizedImportConfirmText(context, preview)) },
             confirmButton = {
                 TextButton(onClick = {
                     pendingImport = null
                     pickedUri = null
                     runBackupTask {
                         service.import(preview)
-                        "Imported ${workoutCount(preview.fileWorkouts)}"
+                        context.getString(
+                            R.string.settings_imported,
+                            localizedWorkoutCount(context, preview.fileWorkouts)
+                        )
                     }
-                }) { Text("Replace") }
+                }) { Text(stringResource(R.string.action_replace)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingImport = null; pickedUri = null }) { Text("Cancel") }
+                TextButton(onClick = { pendingImport = null; pickedUri = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
             },
         )
     }

@@ -42,8 +42,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.ExerciseType
 import com.gymlog.app.data.GymLogDatabase
@@ -115,10 +117,20 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (isEditing) "Edit Workout" else "New Workout") },
+                title = {
+                    Text(
+                        stringResource(
+                            if (isEditing) R.string.edit_workout_title
+                            else R.string.new_workout_title
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
@@ -157,7 +169,7 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
                             }
                         },
                         enabled = workoutName.isNotBlank()
-                    ) { Text("Save") }
+                    ) { Text(stringResource(R.string.action_save)) }
                 }
             )
         }
@@ -175,7 +187,7 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
                 OutlinedTextField(
                     value = workoutName,
                     onValueChange = { workoutName = it },
-                    label = { Text("Workout name") },
+                    label = { Text(stringResource(R.string.field_workout_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -192,7 +204,7 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
 
             item {
                 TextButton(onClick = { showExercisePicker = true }) {
-                    Text("+ Add Exercise")
+                    Text(stringResource(R.string.action_add_exercise_plus))
                 }
             }
         }
@@ -201,16 +213,25 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
     if (showExercisePicker) {
         AlertDialog(
             onDismissRequest = { showExercisePicker = false },
-            title = { Text("Add Exercise") },
+            title = { Text(stringResource(R.string.dialog_add_exercise_title)) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     if (allExercises.isEmpty()) {
-                        Text("No exercises. Create some in the Exercises tab first.")
+                        Text(stringResource(R.string.dialog_no_exercises_message))
                     } else {
                         allExercises.forEach { exercise ->
                             ListItem(
                                 headlineContent = { Text(exercise.displayName()) },
-                                supportingContent = { Text(exercise.type.name) },
+                                supportingContent = {
+                                    Text(
+                                        stringResource(
+                                            when (exercise.type) {
+                                                ExerciseType.WEIGHT -> R.string.exercise_type_weight
+                                                ExerciseType.CARDIO -> R.string.exercise_type_cardio
+                                            }
+                                        )
+                                    )
+                                },
                                 modifier = Modifier.clickable {
                                     val defaults = if (exercise.type == ExerciseType.WEIGHT) {
                                         WorkoutExerciseEntry(
@@ -252,7 +273,7 @@ fun EditWorkoutScreen(workoutId: Long?, onNavigateBack: () -> Unit) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showExercisePicker = false }) { Text("Cancel") }
+                TextButton(onClick = { showExercisePicker = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -274,7 +295,7 @@ private fun ExerciseEntryCard(
                 IconButton(onClick = onRemove, modifier = Modifier.size(24.dp)) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "Remove",
+                        contentDescription = stringResource(R.string.action_remove),
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -288,7 +309,7 @@ private fun ExerciseEntryCard(
                         onValueChange = {
                             onUpdate(entry.copy(targetSets = it.toIntOrNull() ?: entry.targetSets))
                         },
-                        label = { Text("Sets") },
+                        label = { Text(stringResource(R.string.field_sets)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                         singleLine = true
@@ -296,7 +317,7 @@ private fun ExerciseEntryCard(
                     OutlinedTextField(
                         value = entry.targetReps?.toString() ?: "",
                         onValueChange = { onUpdate(entry.copy(targetReps = it.toIntOrNull())) },
-                        label = { Text("Reps") },
+                        label = { Text(stringResource(R.string.field_reps)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                         singleLine = true
@@ -306,7 +327,7 @@ private fun ExerciseEntryCard(
                             if (it == it.toLong().toDouble()) it.toLong().toString() else it.toString()
                         } ?: "",
                         onValueChange = { onUpdate(entry.copy(targetWeightKg = it.toDoubleOrNull())) },
-                        label = { Text("kg") },
+                        label = { Text(stringResource(R.string.field_weight_kg)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
                         singleLine = true
@@ -319,7 +340,7 @@ private fun ExerciseEntryCard(
                     onValueChange = {
                         onUpdate(entry.copy(targetSets = it.toIntOrNull() ?: entry.targetSets))
                     },
-                    label = { Text("Sets") },
+                    label = { Text(stringResource(R.string.field_sets)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
@@ -332,7 +353,7 @@ private fun ExerciseEntryCard(
                         onValueChange = {
                             onUpdate(entry.copy(targetDistanceM = it.toIntOrNull()))
                         },
-                        label = { Text("Meters") },
+                        label = { Text(stringResource(R.string.field_meters)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                         singleLine = true
@@ -342,7 +363,7 @@ private fun ExerciseEntryCard(
                         onValueChange = {
                             onUpdate(entry.copy(targetDurationSec = it.toIntOrNull()))
                         },
-                        label = { Text("Seconds") },
+                        label = { Text(stringResource(R.string.field_seconds)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                         singleLine = true

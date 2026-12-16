@@ -43,15 +43,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.GymLogDatabase
 import com.gymlog.app.data.SessionStatus
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -96,17 +100,17 @@ fun CalendarScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("GymLog") },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
                     IconButton(onClick = onSettingsClick) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.cd_settings))
                     }
                 },
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onNewWorkoutClick) {
-                Icon(Icons.Default.Add, contentDescription = "New workout")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_new_workout))
             }
         }
     ) { padding ->
@@ -128,7 +132,7 @@ fun CalendarScreen(
                     )
                 ) {
                     Text(
-                        "Workout in progress - tap to resume",
+                        stringResource(R.string.calendar_resume_workout),
                         modifier = Modifier.padding(16.dp),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -138,6 +142,10 @@ fun CalendarScreen(
             }
 
             // Month navigation header
+            val monthYearFormatter = DateTimeFormatter.ofPattern(
+                stringResource(R.string.calendar_month_year_pattern),
+                Locale.getDefault()
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -146,22 +154,17 @@ fun CalendarScreen(
                 IconButton(onClick = { currentMonth = currentMonth.minusMonths(1) }) {
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                        contentDescription = "Previous month"
+                        contentDescription = stringResource(R.string.cd_previous_month)
                     )
                 }
                 Text(
-                    text = "${
-                        currentMonth.month.getDisplayName(
-                            TextStyle.FULL,
-                            Locale.getDefault()
-                        )
-                    } ${currentMonth.year}",
+                    text = currentMonth.format(monthYearFormatter),
                     style = MaterialTheme.typography.titleMedium
                 )
                 IconButton(onClick = { currentMonth = currentMonth.plusMonths(1) }) {
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = "Next month"
+                        contentDescription = stringResource(R.string.cd_next_month)
                     )
                 }
             }
@@ -217,14 +220,18 @@ fun CalendarScreen(
                                                     val workoutName =
                                                         session.workoutId?.let {
                                                             workoutDao.getById(it)?.name
-                                                        } ?: "Freestyle"
+                                                        } ?: context.getString(R.string.workout_freestyle)
                                                     val sets =
                                                         sessionDao.getSetsForSession(session.id)
                                                     val exerciseCount =
                                                         sets.map { it.exerciseId }
                                                             .distinct().size
-                                                    val statusLabel = session.status.name
-                                                        .lowercase().replace('_', ' ')
+                                                    val statusLabel = context.getString(
+                                                        when (session.status) {
+                                                            SessionStatus.IN_PROGRESS -> R.string.status_in_progress
+                                                            SessionStatus.COMPLETED -> R.string.status_completed
+                                                        }
+                                                    )
                                                     SessionSummary(
                                                         sessionId = session.id,
                                                         workoutName = workoutName,
@@ -306,7 +313,11 @@ fun CalendarScreen(
                                     style = MaterialTheme.typography.bodyLarge
                                 )
                                 Text(
-                                    text = "${summary.exerciseCount} exercises",
+                                    text = pluralStringResource(
+                                        R.plurals.calendar_exercise_count,
+                                        summary.exerciseCount,
+                                        summary.exerciseCount
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -323,7 +334,7 @@ fun CalendarScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "No workouts on $selectedDate",
+                        text = stringResource(R.string.calendar_no_workouts, selectedDate.toString()),
                         modifier = Modifier.padding(16.dp)
                     )
                 }

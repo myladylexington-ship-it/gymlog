@@ -38,9 +38,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.gymlog.app.R
 import com.gymlog.app.data.ExerciseSet
 import com.gymlog.app.data.SetStatus
 import com.gymlog.app.ui.theme.SetEasyColor
@@ -129,9 +131,23 @@ private fun StatusSelectionPage(
         val weightText = info.set.weightKg?.let {
             val display = if (it == it.toLong().toDouble()) it.toLong().toString() else it.toString()
             "${display}kg"
-        } ?: ""
+        }
+        val subtitleText = if (weightText != null) {
+            stringResource(
+                R.string.set_modal_subtitle_with_weight,
+                info.setIndex + 1,
+                weightText,
+                info.targetReps ?: 0
+            )
+        } else {
+            stringResource(
+                R.string.set_modal_subtitle_no_weight,
+                info.setIndex + 1,
+                info.targetReps ?: 0
+            )
+        }
         Text(
-            "Set ${info.setIndex + 1} - $weightText - ${info.targetReps ?: 0} reps",
+            subtitleText,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -147,7 +163,7 @@ private fun StatusSelectionPage(
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(28.dp))
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Easy", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.set_status_easy), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -161,7 +177,7 @@ private fun StatusSelectionPage(
         ) {
             Icon(Icons.Default.Whatshot, contentDescription = null, modifier = Modifier.size(28.dp))
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Hard", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.set_status_hard), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -175,13 +191,13 @@ private fun StatusSelectionPage(
         ) {
             Icon(Icons.Default.Warning, contentDescription = null, modifier = Modifier.size(28.dp))
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Incomplete", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.set_status_incomplete), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         TextButton(onClick = onCancel) {
-            Text("Cancel")
+            Text(stringResource(R.string.action_cancel))
         }
     }
 }
@@ -203,10 +219,10 @@ private fun RepEntryPage(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
             Text(
-                "How many reps completed?",
+                stringResource(R.string.rep_entry_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -221,7 +237,7 @@ private fun RepEntryPage(
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            "of $targetReps target",
+            stringResource(R.string.rep_entry_of_target, targetReps),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -238,7 +254,7 @@ private fun RepEntryPage(
             ) {
                 Icon(
                     Icons.Default.Remove,
-                    contentDescription = "Decrease reps",
+                    contentDescription = stringResource(R.string.cd_decrease_reps),
                     modifier = Modifier.size(32.dp)
                 )
             }
@@ -248,7 +264,7 @@ private fun RepEntryPage(
             ) {
                 Icon(
                     Icons.Default.Add,
-                    contentDescription = "Increase reps",
+                    contentDescription = stringResource(R.string.cd_increase_reps),
                     modifier = Modifier.size(32.dp)
                 )
             }
@@ -263,7 +279,7 @@ private fun RepEntryPage(
                 .fillMaxWidth()
                 .height(56.dp)
         ) {
-            Text("Confirm", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.action_confirm), fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

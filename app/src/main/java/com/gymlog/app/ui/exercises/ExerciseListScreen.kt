@@ -41,8 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.Exercise
 import com.gymlog.app.data.ExerciseType
@@ -64,11 +66,11 @@ fun ExerciseListScreen(onExerciseClick: (Long) -> Unit) {
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Exercises") })
+            TopAppBar(title = { Text(stringResource(R.string.exercises_title)) })
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add exercise")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_add_exercise))
             }
         }
     ) { padding ->
@@ -82,7 +84,7 @@ fun ExerciseListScreen(onExerciseClick: (Long) -> Unit) {
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No exercises yet. Tap + to add one.")
+                Text(stringResource(R.string.exercises_empty))
             }
         } else {
             LazyColumn(
@@ -92,7 +94,7 @@ fun ExerciseListScreen(onExerciseClick: (Long) -> Unit) {
                 if (weightExercises.isNotEmpty()) {
                     item {
                         Text(
-                            "Weight",
+                            stringResource(R.string.exercise_type_weight),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(vertical = 8.dp)
@@ -110,7 +112,7 @@ fun ExerciseListScreen(onExerciseClick: (Long) -> Unit) {
                 if (cardioExercises.isNotEmpty()) {
                     item {
                         Text(
-                            "Cardio",
+                            stringResource(R.string.exercise_type_cardio),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(vertical = 8.dp)
@@ -161,10 +163,10 @@ private fun ExerciseRow(
         trailingContent = {
             Row {
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit")
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.action_edit))
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete")
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.action_delete))
                 }
             }
         }
@@ -234,13 +236,20 @@ private fun ExerciseDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (isEdit) "Edit Exercise" else "Add Exercise") },
+        title = {
+            Text(
+                stringResource(
+                    if (isEdit) R.string.dialog_edit_exercise_title
+                    else R.string.dialog_add_exercise_title
+                )
+            )
+        },
         text = {
             Column {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Exercise name") },
+                    label = { Text(stringResource(R.string.field_exercise_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -249,13 +258,13 @@ private fun ExerciseDialog(
                     FilterChip(
                         selected = selectedType == ExerciseType.WEIGHT,
                         onClick = { selectedType = ExerciseType.WEIGHT },
-                        label = { Text("Weight") },
+                        label = { Text(stringResource(R.string.exercise_type_weight)) },
                         enabled = !isEdit
                     )
                     FilterChip(
                         selected = selectedType == ExerciseType.CARDIO,
                         onClick = { selectedType = ExerciseType.CARDIO },
-                        label = { Text("Cardio") },
+                        label = { Text(stringResource(R.string.exercise_type_cardio)) },
                         enabled = !isEdit
                     )
                 }
@@ -265,7 +274,7 @@ private fun ExerciseDialog(
                     OutlinedTextField(
                         value = incrementText,
                         onValueChange = { incrementText = it },
-                        label = { Text("Increment (kg)") },
+                        label = { Text(stringResource(R.string.field_weight_increment)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         isError = parsedIncrement() == null,
@@ -276,7 +285,7 @@ private fun ExerciseDialog(
                 if (selectedType == ExerciseType.CARDIO) {
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        "Fixed dimension",
+                        stringResource(R.string.label_fixed_dimension),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -284,12 +293,12 @@ private fun ExerciseDialog(
                         FilterChip(
                             selected = fixedDimension == CardioFixedDimension.DISTANCE,
                             onClick = { fixedDimension = CardioFixedDimension.DISTANCE },
-                            label = { Text("Distance") }
+                            label = { Text(stringResource(R.string.cardio_dimension_distance)) }
                         )
                         FilterChip(
                             selected = fixedDimension == CardioFixedDimension.TIME,
                             onClick = { fixedDimension = CardioFixedDimension.TIME },
-                            label = { Text("Time") }
+                            label = { Text(stringResource(R.string.cardio_dimension_time)) }
                         )
                     }
 
@@ -303,7 +312,14 @@ private fun ExerciseDialog(
                             OutlinedTextField(
                                 value = fixedValueText,
                                 onValueChange = { fixedValueText = it },
-                                label = { Text(if (distanceDisplayKm) "Distance (km)" else "Distance (m)") },
+                                label = {
+                                    Text(
+                                        stringResource(
+                                            if (distanceDisplayKm) R.string.field_distance_km
+                                            else R.string.field_distance_m
+                                        )
+                                    )
+                                },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
@@ -323,7 +339,7 @@ private fun ExerciseDialog(
                         OutlinedTextField(
                             value = fixedValueText,
                             onValueChange = { fixedValueText = it },
-                            label = { Text("Duration (minutes)") },
+                            label = { Text(stringResource(R.string.field_duration_minutes)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
@@ -334,7 +350,7 @@ private fun ExerciseDialog(
                     OutlinedTextField(
                         value = levelText,
                         onValueChange = { levelText = it },
-                        label = { Text("Level (optional)") },
+                        label = { Text(stringResource(R.string.field_level_optional)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -359,10 +375,12 @@ private fun ExerciseDialog(
             TextButton(
                 onClick = { onConfirm(buildExercise()) },
                 enabled = isValid
-            ) { Text(if (isEdit) "Save" else "Add") }
+            ) {
+                Text(stringResource(if (isEdit) R.string.action_save else R.string.action_add))
+            }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }

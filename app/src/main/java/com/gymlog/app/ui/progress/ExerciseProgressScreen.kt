@@ -25,7 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.CardioProgressEntry
 import com.gymlog.app.data.DistanceProgressEntry
@@ -42,6 +44,7 @@ import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.compose.cartesian.data.lineSeries
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,10 +102,13 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(exercise?.displayName() ?: "Progress") },
+                title = { Text(exercise?.displayName() ?: stringResource(R.string.progress_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 }
             )
@@ -127,7 +133,7 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("No workout data yet for ${ex.displayName()}")
+                    Text(stringResource(R.string.progress_no_data, ex.displayName()))
                 }
                 return@Scaffold
             }
@@ -142,22 +148,33 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            val dateFormatter = DateTimeFormatter.ofPattern("MMM d")
+            val dateFormatter = DateTimeFormatter.ofPattern(
+                stringResource(R.string.progress_date_pattern),
+                Locale.getDefault()
+            )
 
             when {
                 ex.type == ExerciseType.WEIGHT && weightProgress.isNotEmpty() -> {
                     val latest = weightProgress.last()
                     val best = weightProgress.maxBy { it.maxWeight }
                     Text(
-                        "Sessions: ${weightProgress.size}",
+                        stringResource(R.string.progress_sessions, weightProgress.size),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Last: ${latest.maxWeight} kg (${latest.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_last_weight,
+                            latest.maxWeight.toString(),
+                            latest.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Personal Best: ${best.maxWeight} kg (${best.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_best_weight,
+                            best.maxWeight.toString(),
+                            best.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
@@ -166,15 +183,23 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
                     val latest = timeProgress.last()
                     val best = timeProgress.minBy { it.minDuration }
                     Text(
-                        "Sessions: ${timeProgress.size}",
+                        stringResource(R.string.progress_sessions, timeProgress.size),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Last: ${formatMMSS(latest.minDuration)} (${latest.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_last_time,
+                            formatMMSS(latest.minDuration),
+                            latest.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Personal Best: ${formatMMSS(best.minDuration)} (${best.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_best_time,
+                            formatMMSS(best.minDuration),
+                            best.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
@@ -183,15 +208,23 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
                     val latest = distanceProgress.last()
                     val best = distanceProgress.maxBy { it.maxDistance }
                     Text(
-                        "Sessions: ${distanceProgress.size}",
+                        stringResource(R.string.progress_sessions, distanceProgress.size),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Last: ${latest.maxDistance}m (${latest.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_last_distance,
+                            latest.maxDistance,
+                            latest.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Personal Best: ${best.maxDistance}m (${best.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_best_distance,
+                            best.maxDistance,
+                            best.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
@@ -200,15 +233,23 @@ fun ExerciseProgressScreen(exerciseId: Long, onNavigateBack: () -> Unit) {
                     val latest = cardioProgress.last()
                     val best = cardioProgress.maxBy { it.maxDistance }
                     Text(
-                        "Sessions: ${cardioProgress.size}",
+                        stringResource(R.string.progress_sessions, cardioProgress.size),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Last: ${latest.maxDistance}m (${latest.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_last_distance,
+                            latest.maxDistance,
+                            latest.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "Best Distance: ${best.maxDistance}m (${best.date.format(dateFormatter)})",
+                        stringResource(
+                            R.string.progress_best_distance_legacy,
+                            best.maxDistance,
+                            best.date.format(dateFormatter)
+                        ),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }

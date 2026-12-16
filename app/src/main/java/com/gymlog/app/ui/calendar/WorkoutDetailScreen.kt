@@ -42,7 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.Exercise
 import com.gymlog.app.data.ExerciseSet
@@ -94,10 +96,10 @@ fun WorkoutDetailScreen(
     if (showReopenBlockedDialog) {
         AlertDialog(
             onDismissRequest = { showReopenBlockedDialog = false },
-            title = { Text("Another workout is in progress") },
-            text = { Text("Finish or delete the active workout before reopening this one.") },
+            title = { Text(stringResource(R.string.dialog_reopen_blocked_title)) },
+            text = { Text(stringResource(R.string.dialog_reopen_blocked_message)) },
             confirmButton = {
-                TextButton(onClick = { showReopenBlockedDialog = false }) { Text("OK") }
+                TextButton(onClick = { showReopenBlockedDialog = false }) { Text(stringResource(R.string.action_ok)) }
             }
         )
     }
@@ -105,8 +107,8 @@ fun WorkoutDetailScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Delete workout?") },
-            text = { Text("This will permanently delete this workout and all its sets.") },
+            title = { Text(stringResource(R.string.dialog_delete_workout_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_workout_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteDialog = false
@@ -114,10 +116,10 @@ fun WorkoutDetailScreen(
                         sessionDao.deleteById(sessionId)
                         onDelete()
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.action_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -125,12 +127,12 @@ fun WorkoutDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Workout Details") },
+                title = { Text(stringResource(R.string.workout_details_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.action_back)
                         )
                     }
                 },
@@ -150,11 +152,11 @@ fun WorkoutDetailScreen(
                                 onReopen(sessionId)
                             }
                         }) {
-                            Icon(Icons.Default.PlayArrow, contentDescription = "Reopen workout")
+                            Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.cd_reopen_workout))
                         }
                     }
                     IconButton(onClick = { showDeleteDialog = true }) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete workout")
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.cd_delete_workout))
                     }
                 }
             )
@@ -174,7 +176,7 @@ fun WorkoutDetailScreen(
             item {
                 Column {
                     Text(
-                        text = workoutName ?: "Workout",
+                        text = workoutName ?: stringResource(R.string.workout_default_name),
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Spacer(modifier = Modifier.height(4.dp))
@@ -185,7 +187,12 @@ fun WorkoutDetailScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = currentSession.status.name.lowercase().replace('_', ' '),
+                            text = stringResource(
+                                when (currentSession.status) {
+                                    SessionStatus.IN_PROGRESS -> R.string.status_in_progress
+                                    SessionStatus.COMPLETED -> R.string.status_completed
+                                }
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -220,19 +227,19 @@ private fun ExerciseDetailCard(exercise: Exercise, sets: List<ExerciseSet>) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "#",
+                        stringResource(R.string.column_set_number),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.width(28.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Weight",
+                        stringResource(R.string.column_weight),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.weight(1f),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Reps",
+                        stringResource(R.string.column_reps),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.width(40.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -248,16 +255,18 @@ private fun ExerciseDetailCard(exercise: Exercise, sets: List<ExerciseSet>) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "#",
+                        stringResource(R.string.column_set_number),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.width(28.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        when (exercise.cardioFixedDimension) {
-                            CardioFixedDimension.DISTANCE -> "Time"
-                            CardioFixedDimension.TIME -> "Distance"
-                        },
+                        stringResource(
+                            when (exercise.cardioFixedDimension) {
+                                CardioFixedDimension.DISTANCE -> R.string.column_time
+                                CardioFixedDimension.TIME -> R.string.column_distance
+                            }
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.weight(1f),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -273,19 +282,19 @@ private fun ExerciseDetailCard(exercise: Exercise, sets: List<ExerciseSet>) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "#",
+                        stringResource(R.string.column_set_number),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.width(28.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Distance",
+                        stringResource(R.string.column_distance),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.weight(1f),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Duration",
+                        stringResource(R.string.column_duration),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.weight(1f),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -403,31 +412,31 @@ private fun SetStatusIcon(status: SetStatus, modifier: Modifier = Modifier) {
     when (status) {
         SetStatus.EASY -> Icon(
             Icons.Default.ThumbUp,
-            contentDescription = "Easy",
+            contentDescription = stringResource(R.string.status_easy),
             tint = MaterialTheme.colorScheme.primary,
             modifier = modifier
         )
         SetStatus.HARD -> Icon(
             Icons.Default.Whatshot,
-            contentDescription = "Hard",
+            contentDescription = stringResource(R.string.status_hard),
             tint = MaterialTheme.colorScheme.tertiary,
             modifier = modifier
         )
         SetStatus.PARTIAL -> Icon(
             Icons.Default.Remove,
-            contentDescription = "Partial",
+            contentDescription = stringResource(R.string.status_partial),
             tint = MaterialTheme.colorScheme.secondary,
             modifier = modifier
         )
         SetStatus.FAILED -> Icon(
             Icons.Default.Close,
-            contentDescription = "Failed",
+            contentDescription = stringResource(R.string.status_failed),
             tint = MaterialTheme.colorScheme.error,
             modifier = modifier
         )
         SetStatus.PENDING -> Icon(
             Icons.Default.Remove,
-            contentDescription = "Pending",
+            contentDescription = stringResource(R.string.status_pending),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier
         )

@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -31,6 +32,23 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
+      - name: Generate signing keystore for release APK
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/ci-release.jks \
+            -alias gymlog \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass gymlogpass -keypass gymlogpass \
+            -dname "CN=GymLog, OU=Personal, O=GymLog, L=Local, ST=Local, C=CN"
+
+      - name: Build shrunk release APK
+        env:
+          KEYSTORE_FILE: /tmp/ci-release.jks
+          KEYSTORE_PASSWORD: gymlogpass
+          KEY_ALIAS: gymlog
+          KEY_PASSWORD: gymlogpass
+        run: ./gradlew assembleRelease
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -38,8 +56,14 @@ jobs:
           name: test-results
           path: app/build/reports/tests/
 
-      - name: Upload APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload release APK (shrunk)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-zh-release-apk
+          path: app/build/outputs/apk/release/app-release.apk

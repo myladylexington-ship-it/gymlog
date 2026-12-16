@@ -23,7 +23,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.GymLogDatabase
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,10 +41,13 @@ fun WorkoutPickerScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Choose Workout") },
+                title = { Text(stringResource(R.string.choose_workout_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 }
             )
@@ -55,7 +60,7 @@ fun WorkoutPickerScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No workouts yet. Create one in the Workouts tab.")
+                Text(stringResource(R.string.choose_workout_empty))
             }
         } else {
             LazyColumn(

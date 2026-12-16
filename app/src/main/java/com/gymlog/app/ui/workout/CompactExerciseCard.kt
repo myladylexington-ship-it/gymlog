@@ -37,9 +37,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.Exercise
 import com.gymlog.app.data.ExerciseSet
@@ -139,7 +141,11 @@ private fun WeightExerciseContent(
             },
             modifier = Modifier.size(36.dp)
         ) {
-            Icon(Icons.Default.Remove, contentDescription = "Decrease weight", modifier = Modifier.size(20.dp))
+            Icon(
+                Icons.Default.Remove,
+                contentDescription = stringResource(R.string.cd_decrease_weight),
+                modifier = Modifier.size(20.dp)
+            )
         }
         Text(
             "${displayWeight}kg",
@@ -153,7 +159,11 @@ private fun WeightExerciseContent(
             },
             modifier = Modifier.size(36.dp)
         ) {
-            Icon(Icons.Default.Add, contentDescription = "Increase weight", modifier = Modifier.size(20.dp))
+            Icon(
+                Icons.Default.Add,
+                contentDescription = stringResource(R.string.cd_increase_weight),
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 
@@ -182,7 +192,7 @@ private fun WeightExerciseContent(
         TextButton(onClick = onAddSet) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Add Set")
+            Text(stringResource(R.string.action_add_set))
         }
     }
 }
@@ -217,7 +227,7 @@ private fun NewCardioExerciseContent(
     TextButton(onClick = onAddSet) {
         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(4.dp))
-        Text("Add Set")
+        Text(stringResource(R.string.action_add_set))
     }
 }
 
@@ -249,7 +259,7 @@ private fun LegacyCardioExerciseContent(
     TextButton(onClick = onAddSet) {
         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(4.dp))
-        Text("Add Set")
+        Text(stringResource(R.string.action_add_set))
     }
 }
 
@@ -334,9 +344,9 @@ private fun LegacyCardioSetRow(
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
-            "Set $setIndex",
+            stringResource(R.string.label_set_number, setIndex),
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.width(40.dp)
+            modifier = Modifier.width(44.dp)
         )
         OutlinedTextField(
             value = set.distanceM?.toString() ?: "",
@@ -349,7 +359,7 @@ private fun LegacyCardioSetRow(
         OutlinedTextField(
             value = set.durationSec?.toString() ?: "",
             onValueChange = { onUpdate(set.copy(durationSec = it.toIntOrNull())) },
-            label = { Text("sec") },
+            label = { Text(stringResource(R.string.field_sec)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(1f),
             singleLine = true
@@ -368,7 +378,7 @@ private fun CardioStatusButtons(status: SetStatus, onStatusChange: (SetStatus) -
             selected = status == SetStatus.EASY,
             onClick = { onStatusChange(SetStatus.EASY) },
             icon = Icons.Default.ThumbUp,
-            label = "Easy",
+            label = stringResource(R.string.chip_easy),
             selectedColor = MaterialTheme.colorScheme.primary,
             selectedContentColor = MaterialTheme.colorScheme.onPrimary
         )
@@ -376,7 +386,7 @@ private fun CardioStatusButtons(status: SetStatus, onStatusChange: (SetStatus) -
             selected = status == SetStatus.HARD,
             onClick = { onStatusChange(SetStatus.HARD) },
             icon = Icons.Default.Whatshot,
-            label = "Hard",
+            label = stringResource(R.string.chip_hard),
             selectedColor = MaterialTheme.colorScheme.tertiary,
             selectedContentColor = MaterialTheme.colorScheme.onTertiary
         )
@@ -384,7 +394,7 @@ private fun CardioStatusButtons(status: SetStatus, onStatusChange: (SetStatus) -
             selected = status == SetStatus.FAILED,
             onClick = { onStatusChange(SetStatus.FAILED) },
             icon = Icons.Default.Close,
-            label = "Fail",
+            label = stringResource(R.string.chip_fail),
             selectedColor = MaterialTheme.colorScheme.error,
             selectedContentColor = MaterialTheme.colorScheme.onError
         )

@@ -26,10 +26,10 @@ object RestTimerNotification {
         // it is safe to call on every launch and every timer start.
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Rest Timer",
+            context.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Countdown during rest between sets"
+            description = context.getString(R.string.notification_channel_description)
             lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
             setSound(null, null)
         }
@@ -50,8 +50,8 @@ object RestTimerNotification {
 
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Rest Timer")
-            .setContentText("Rest between sets")
+            .setContentTitle(context.getString(R.string.notification_timer_title))
+            .setContentText(context.getString(R.string.notification_timer_text))
             .setWhen(endTimeMs)
             .setUsesChronometer(true)
             .setChronometerCountDown(true)
@@ -78,8 +78,8 @@ object RestTimerNotification {
 
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Rest Complete")
-            .setContentText("Time to start your next set")
+            .setContentTitle(context.getString(R.string.notification_timer_complete_title))
+            .setContentText(context.getString(R.string.notification_timer_complete_text))
             .setOngoing(false)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

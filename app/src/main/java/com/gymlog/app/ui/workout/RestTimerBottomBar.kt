@@ -19,8 +19,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 
 @Composable
 fun RestTimerBottomBar(
@@ -68,7 +70,7 @@ fun RestTimerBottomBar(
                     }
                 } else {
                     Text(
-                        text = "Rest Complete",
+                        text = stringResource(R.string.rest_complete),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -78,7 +80,7 @@ fun RestTimerBottomBar(
                 IconButton(onClick = onDismiss) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = "Dismiss timer",
+                        contentDescription = stringResource(R.string.cd_dismiss_timer),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }

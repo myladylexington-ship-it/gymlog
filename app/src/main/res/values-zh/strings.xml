@@ -1,0 +1,163 @@
+<resources>
+    <string name="app_name">GymLog</string>
+
+    <!-- Common actions -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_add">添加</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_delete">删除</string>
+    <string name="action_remove">移除</string>
+    <string name="action_ok">确定</string>
+    <string name="action_confirm">确认</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_calendar">日历</string>
+    <string name="nav_workouts">训练计划</string>
+    <string name="nav_exercises">动作库</string>
+
+    <!-- Calendar -->
+    <string name="cd_settings">设置</string>
+    <string name="cd_new_workout">开始新训练</string>
+    <string name="calendar_resume_workout">有正在进行的训练，点击继续</string>
+    <string name="cd_previous_month">上个月</string>
+    <string name="cd_next_month">下个月</string>
+    <string name="calendar_month_year_pattern">yyyy年M月</string>
+    <string name="workout_freestyle">自由训练</string>
+    <string name="status_in_progress">进行中</string>
+    <string name="status_completed">已完成</string>
+    <plurals name="calendar_exercise_count">
+        <item quantity="other">%d 个动作</item>
+    </plurals>
+    <string name="calendar_no_workouts">%1$s 暂无训练记录</string>
+
+    <!-- Workout detail -->
+    <string name="workout_details_title">训练详情</string>
+    <string name="workout_default_name">训练</string>
+    <string name="cd_reopen_workout">重新打开训练</string>
+    <string name="cd_delete_workout">删除训练</string>
+    <string name="dialog_reopen_blocked_title">已有训练正在进行</string>
+    <string name="dialog_reopen_blocked_message">请先完成或删除当前正在进行的训练，再重新打开此记录。</string>
+    <string name="dialog_delete_workout_title">删除此次训练？</string>
+    <string name="dialog_delete_workout_message">这将永久删除本次训练及其全部组数记录。</string>
+    <string name="column_set_number">组</string>
+    <string name="column_weight">重量</string>
+    <string name="column_reps">次数</string>
+    <string name="column_time">时间</string>
+    <string name="column_distance">距离</string>
+    <string name="column_duration">时长</string>
+    <string name="status_easy">轻松</string>
+    <string name="status_hard">吃力</string>
+    <string name="status_partial">未完成</string>
+    <string name="status_failed">失败</string>
+    <string name="status_pending">待完成</string>
+
+    <!-- Exercises -->
+    <string name="exercises_title">动作库</string>
+    <string name="cd_add_exercise">添加动作</string>
+    <string name="exercises_empty">还没有动作，点击右下角 + 添加一个。</string>
+    <string name="exercise_type_weight">力量训练</string>
+    <string name="exercise_type_cardio">有氧运动</string>
+    <string name="dialog_add_exercise_title">添加动作</string>
+    <string name="dialog_edit_exercise_title">编辑动作</string>
+    <string name="field_exercise_name">动作名称</string>
+    <string name="field_weight_increment">增减步长 (kg)</string>
+    <string name="label_fixed_dimension">固定目标维度</string>
+    <string name="cardio_dimension_distance">按距离</string>
+    <string name="cardio_dimension_time">按时间</string>
+    <string name="field_distance_km">距离 (公里)</string>
+    <string name="field_distance_m">距离 (米)</string>
+    <string name="field_duration_minutes">时长 (分钟)</string>
+    <string name="field_level_optional">阻力/档位 (选填)</string>
+
+    <!-- Workouts / Templates -->
+    <string name="workouts_title">训练计划</string>
+    <string name="cd_create_workout">新建训练计划</string>
+    <string name="workouts_empty">还没有训练计划，点击右下角 + 新建一个。</string>
+    <string name="edit_workout_title">编辑训练计划</string>
+    <string name="new_workout_title">新建训练计划</string>
+    <string name="field_workout_name">计划名称</string>
+    <string name="action_add_exercise_plus">+ 添加动作</string>
+    <string name="dialog_no_exercises_message">动作库为空，请先在“动作库”页面添加动作。</string>
+    <string name="field_sets">组数</string>
+    <string name="field_reps">次数</string>
+    <string name="field_weight_kg">重量(kg)</string>
+    <string name="field_meters">距离(米)</string>
+    <string name="field_seconds">时长(秒)</string>
+
+    <!-- Workout picker -->
+    <string name="choose_workout_title">选择训练计划</string>
+    <string name="choose_workout_empty">还没有训练计划，请先到“训练计划”页面创建一个。</string>
+
+    <!-- Active workout -->
+    <string name="active_workout_title">训练进行中</string>
+    <string name="action_finish_workout">完成训练</string>
+    <string name="action_finish">完成</string>
+    <string name="dialog_finish_workout_title">结束本次训练？</string>
+    <string name="dialog_finish_workout_message">将本次训练标记为已完成。</string>
+    <string name="cd_decrease_weight">减少重量</string>
+    <string name="cd_increase_weight">增加重量</string>
+    <string name="action_add_set">加一组</string>
+    <string name="label_set_number">第%1$d组</string>
+    <string name="field_sec">秒</string>
+    <string name="chip_easy">轻松</string>
+    <string name="chip_hard">吃力</string>
+    <string name="chip_fail">失败</string>
+
+    <!-- Set completion modal -->
+    <string name="set_modal_subtitle_with_weight">第 %1$d 组 · %2$s · %3$d 次</string>
+    <string name="set_modal_subtitle_no_weight">第 %1$d 组 · %2$d 次</string>
+    <string name="set_status_easy">轻松完成</string>
+    <string name="set_status_hard">吃力完成</string>
+    <string name="set_status_incomplete">未做满次数</string>
+    <string name="rep_entry_title">实际完成了几次？</string>
+    <string name="rep_entry_of_target">目标 %1$d 次</string>
+    <string name="cd_decrease_reps">减少次数</string>
+    <string name="cd_increase_reps">增加次数</string>
+
+    <!-- Rest timer -->
+    <string name="rest_complete">休息结束</string>
+    <string name="cd_dismiss_timer">关闭计时器</string>
+    <string name="notification_channel_name">组间休息计时</string>
+    <string name="notification_channel_description">组间休息时的倒计时提醒</string>
+    <string name="notification_timer_title">组间休息</string>
+    <string name="notification_timer_text">正在组间休息</string>
+    <string name="notification_timer_complete_title">休息结束</string>
+    <string name="notification_timer_complete_text">该开始下一组训练了</string>
+
+    <!-- Exercise progress -->
+    <string name="progress_title">进步曲线</string>
+    <string name="progress_no_data">“%1$s” 暂无训练数据</string>
+    <string name="progress_date_pattern">M月d日</string>
+    <string name="progress_sessions">训练次数：%1$d 次</string>
+    <string name="progress_last_weight">最近一次：%1$s kg（%2$s）</string>
+    <string name="progress_best_weight">个人最佳：%1$s kg（%2$s）</string>
+    <string name="progress_last_time">最近一次：%1$s（%2$s）</string>
+    <string name="progress_best_time">个人最佳：%1$s（%2$s）</string>
+    <string name="progress_last_distance">最近一次：%1$d 米（%2$s）</string>
+    <string name="progress_best_distance">个人最佳：%1$d 米（%2$s）</string>
+    <string name="progress_best_distance_legacy">最佳距离：%1$d 米（%2$s）</string>
+
+    <!-- Settings & Backup -->
+    <string name="settings_title">设置</string>
+    <string name="settings_backup_heading">数据备份</string>
+    <string name="settings_backup_description">将你的所有动作、训练计划和历史记录导出为备份文件，或从备份文件恢复。导入备份会覆盖本机当前的所有数据。</string>
+    <string name="action_export_data">导出数据</string>
+    <string name="action_import_data">导入数据</string>
+    <string name="settings_no_file_manager">没有可用的文件管理器来选择文件。</string>
+    <string name="settings_exported">已导出 %1$s</string>
+    <string name="settings_imported">已导入 %1$s</string>
+    <string name="settings_app_version">GymLog %1$s</string>
+    <string name="dialog_replace_data_title">确认覆盖所有数据？</string>
+    <string name="action_replace">覆盖导入</string>
+    <plurals name="backup_workout_count">
+        <item quantity="other">%d 次训练记录</item>
+    </plurals>
+    <string name="backup_confirm_text">本机现有的 %1$s 将被备份文件中的 %2$s 覆盖，此操作无法撤销。</string>
+    <string name="backup_error_not_a_backup">该文件不是有效的 GymLog 备份文件。</string>
+    <string name="backup_error_newer_version">该备份由更新版本的 GymLog 生成，请先更新应用后再试。</string>
+    <string name="backup_error_corrupt">该备份文件已损坏，无法导入。</string>
+    <string name="backup_error_workout_in_progress">请先完成或删除当前正在进行的训练。</string>
+    <string name="backup_error_io">无法读取或写入文件。</string>
+</resources>

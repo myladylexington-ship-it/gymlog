@@ -1,3 +1,165 @@
 <resources>
     <string name="app_name">GymLog</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_add">Add</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_ok">OK</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_exercises">Exercises</string>
+
+    <!-- Calendar -->
+    <string name="cd_settings">Settings</string>
+    <string name="cd_new_workout">New workout</string>
+    <string name="calendar_resume_workout">Workout in progress - tap to resume</string>
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+    <string name="calendar_month_year_pattern">MMMM yyyy</string>
+    <string name="workout_freestyle">Freestyle</string>
+    <string name="status_in_progress">in progress</string>
+    <string name="status_completed">completed</string>
+    <plurals name="calendar_exercise_count">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <string name="calendar_no_workouts">No workouts on %1$s</string>
+
+    <!-- Workout detail -->
+    <string name="workout_details_title">Workout Details</string>
+    <string name="workout_default_name">Workout</string>
+    <string name="cd_reopen_workout">Reopen workout</string>
+    <string name="cd_delete_workout">Delete workout</string>
+    <string name="dialog_reopen_blocked_title">Another workout is in progress</string>
+    <string name="dialog_reopen_blocked_message">Finish or delete the active workout before reopening this one.</string>
+    <string name="dialog_delete_workout_title">Delete workout?</string>
+    <string name="dialog_delete_workout_message">This will permanently delete this workout and all its sets.</string>
+    <string name="column_set_number">#</string>
+    <string name="column_weight">Weight</string>
+    <string name="column_reps">Reps</string>
+    <string name="column_time">Time</string>
+    <string name="column_distance">Distance</string>
+    <string name="column_duration">Duration</string>
+    <string name="status_easy">Easy</string>
+    <string name="status_hard">Hard</string>
+    <string name="status_partial">Partial</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_pending">Pending</string>
+
+    <!-- Exercises -->
+    <string name="exercises_title">Exercises</string>
+    <string name="cd_add_exercise">Add exercise</string>
+    <string name="exercises_empty">No exercises yet. Tap + to add one.</string>
+    <string name="exercise_type_weight">Weight</string>
+    <string name="exercise_type_cardio">Cardio</string>
+    <string name="dialog_add_exercise_title">Add Exercise</string>
+    <string name="dialog_edit_exercise_title">Edit Exercise</string>
+    <string name="field_exercise_name">Exercise name</string>
+    <string name="field_weight_increment">Increment (kg)</string>
+    <string name="label_fixed_dimension">Fixed dimension</string>
+    <string name="cardio_dimension_distance">Distance</string>
+    <string name="cardio_dimension_time">Time</string>
+    <string name="field_distance_km">Distance (km)</string>
+    <string name="field_distance_m">Distance (m)</string>
+    <string name="field_duration_minutes">Duration (minutes)</string>
+    <string name="field_level_optional">Level (optional)</string>
+
+    <!-- Workouts / Templates -->
+    <string name="workouts_title">Workouts</string>
+    <string name="cd_create_workout">Create workout</string>
+    <string name="workouts_empty">No workouts yet. Tap + to create one.</string>
+    <string name="edit_workout_title">Edit Workout</string>
+    <string name="new_workout_title">New Workout</string>
+    <string name="field_workout_name">Workout name</string>
+    <string name="action_add_exercise_plus">+ Add Exercise</string>
+    <string name="dialog_no_exercises_message">No exercises. Create some in the Exercises tab first.</string>
+    <string name="field_sets">Sets</string>
+    <string name="field_reps">Reps</string>
+    <string name="field_weight_kg">kg</string>
+    <string name="field_meters">Meters</string>
+    <string name="field_seconds">Seconds</string>
+
+    <!-- Workout picker -->
+    <string name="choose_workout_title">Choose Workout</string>
+    <string name="choose_workout_empty">No workouts yet. Create one in the Workouts tab.</string>
+
+    <!-- Active workout -->
+    <string name="active_workout_title">Active Workout</string>
+    <string name="action_finish_workout">Finish Workout</string>
+    <string name="action_finish">Finish</string>
+    <string name="dialog_finish_workout_title">Finish workout?</string>
+    <string name="dialog_finish_workout_message">Mark this workout as complete.</string>
+    <string name="cd_decrease_weight">Decrease weight</string>
+    <string name="cd_increase_weight">Increase weight</string>
+    <string name="action_add_set">Add Set</string>
+    <string name="label_set_number">Set %1$d</string>
+    <string name="field_sec">sec</string>
+    <string name="chip_easy">Easy</string>
+    <string name="chip_hard">Hard</string>
+    <string name="chip_fail">Fail</string>
+
+    <!-- Set completion modal -->
+    <string name="set_modal_subtitle_with_weight">Set %1$d - %2$s - %3$d reps</string>
+    <string name="set_modal_subtitle_no_weight">Set %1$d - %2$d reps</string>
+    <string name="set_status_easy">Easy</string>
+    <string name="set_status_hard">Hard</string>
+    <string name="set_status_incomplete">Incomplete</string>
+    <string name="rep_entry_title">How many reps completed?</string>
+    <string name="rep_entry_of_target">of %1$d target</string>
+    <string name="cd_decrease_reps">Decrease reps</string>
+    <string name="cd_increase_reps">Increase reps</string>
+
+    <!-- Rest timer -->
+    <string name="rest_complete">Rest Complete</string>
+    <string name="cd_dismiss_timer">Dismiss timer</string>
+    <string name="notification_channel_name">Rest Timer</string>
+    <string name="notification_channel_description">Countdown during rest between sets</string>
+    <string name="notification_timer_title">Rest Timer</string>
+    <string name="notification_timer_text">Rest between sets</string>
+    <string name="notification_timer_complete_title">Rest Complete</string>
+    <string name="notification_timer_complete_text">Time to start your next set</string>
+
+    <!-- Exercise progress -->
+    <string name="progress_title">Progress</string>
+    <string name="progress_no_data">No workout data yet for %1$s</string>
+    <string name="progress_date_pattern">MMM d</string>
+    <string name="progress_sessions">Sessions: %1$d</string>
+    <string name="progress_last_weight">Last: %1$s kg (%2$s)</string>
+    <string name="progress_best_weight">Personal Best: %1$s kg (%2$s)</string>
+    <string name="progress_last_time">Last: %1$s (%2$s)</string>
+    <string name="progress_best_time">Personal Best: %1$s (%2$s)</string>
+    <string name="progress_last_distance">Last: %1$dm (%2$s)</string>
+    <string name="progress_best_distance">Personal Best: %1$dm (%2$s)</string>
+    <string name="progress_best_distance_legacy">Best Distance: %1$dm (%2$s)</string>
+
+    <!-- Settings & Backup -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_backup_heading">Backup</string>
+    <string name="settings_backup_description">Save all your exercises, workouts and history to a file, or restore from one. Importing replaces everything on this device.</string>
+    <string name="action_export_data">Export data</string>
+    <string name="action_import_data">Import data</string>
+    <string name="settings_no_file_manager">No file manager is available to pick a file.</string>
+    <string name="settings_exported">Exported %1$s</string>
+    <string name="settings_imported">Imported %1$s</string>
+    <string name="settings_app_version">GymLog %1$s</string>
+    <string name="dialog_replace_data_title">Replace all data?</string>
+    <string name="action_replace">Replace</string>
+    <plurals name="backup_workout_count">
+        <item quantity="one">%d workout</item>
+        <item quantity="other">%d workouts</item>
+    </plurals>
+    <string name="backup_confirm_text">This device\'s %1$s will be replaced by the file\'s %2$s. This can\'t be undone.</string>
+    <string name="backup_error_not_a_backup">That file isn\'t a GymLog backup.</string>
+    <string name="backup_error_newer_version">This backup was made by a newer GymLog. Update GymLog, then try again.</string>
+    <string name="backup_error_corrupt">This backup is damaged and can\'t be imported.</string>
+    <string name="backup_error_workout_in_progress">Finish or discard your current workout first.</string>
+    <string name="backup_error_io">Couldn\'t read or write the file.</string>
 </resources>

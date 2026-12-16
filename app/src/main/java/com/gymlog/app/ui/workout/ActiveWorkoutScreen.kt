@@ -38,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gymlog.app.R
 import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.ExerciseSet
 import com.gymlog.app.data.ExerciseType
@@ -236,8 +238,8 @@ fun ActiveWorkoutScreen(
     if (showFinishDialog) {
         AlertDialog(
             onDismissRequest = { showFinishDialog = false },
-            title = { Text("Finish workout?") },
-            text = { Text("Mark this workout as complete.") },
+            title = { Text(stringResource(R.string.dialog_finish_workout_title)) },
+            text = { Text(stringResource(R.string.dialog_finish_workout_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     showFinishDialog = false
@@ -257,10 +259,10 @@ fun ActiveWorkoutScreen(
                         }
                         onFinish()
                     }
-                }) { Text("Finish") }
+                }) { Text(stringResource(R.string.action_finish)) }
             },
             dismissButton = {
-                TextButton(onClick = { showFinishDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showFinishDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -268,8 +270,8 @@ fun ActiveWorkoutScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Delete workout?") },
-            text = { Text("This will permanently delete this workout and all its sets.") },
+            title = { Text(stringResource(R.string.dialog_delete_workout_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_workout_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteDialog = false
@@ -279,10 +281,10 @@ fun ActiveWorkoutScreen(
                         sessionId?.let { sessionDao.deleteById(it) }
                         onDelete()
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.action_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -292,10 +294,10 @@ fun ActiveWorkoutScreen(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Active Workout") },
+                    title = { Text(stringResource(R.string.active_workout_title)) },
                     actions = {
                         IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(Icons.Default.Delete, contentDescription = "Delete workout")
+                            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.cd_delete_workout))
                         }
                     }
                 )
@@ -325,7 +327,7 @@ fun ActiveWorkoutScreen(
                                 .padding(16.dp),
                             enabled = sessionId != null
                         ) {
-                            Text("Finish Workout")
+                            Text(stringResource(R.string.action_finish_workout))
                         }
                     }
                 }

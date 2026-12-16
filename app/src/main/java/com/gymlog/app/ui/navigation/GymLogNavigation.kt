@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -29,6 +30,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.gymlog.app.R
 import com.gymlog.app.data.backup.DataReplaced
 import com.gymlog.app.ui.calendar.CalendarScreen
 import com.gymlog.app.ui.calendar.WorkoutDetailScreen
@@ -74,9 +76,9 @@ fun GymLogNavigation(
     }
 
     val bottomNavItems = listOf(
-        BottomNavItem(Screen.Calendar, "Calendar", Icons.Default.DateRange),
-        BottomNavItem(Screen.Workouts, "Workouts", Icons.AutoMirrored.Filled.List),
-        BottomNavItem(Screen.Exercises, "Exercises", Icons.Default.FitnessCenter)
+        BottomNavItem(Screen.Calendar, stringResource(R.string.nav_calendar), Icons.Default.DateRange),
+        BottomNavItem(Screen.Workouts, stringResource(R.string.nav_workouts), Icons.AutoMirrored.Filled.List),
+        BottomNavItem(Screen.Exercises, stringResource(R.string.nav_exercises), Icons.Default.FitnessCenter)
     )
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
