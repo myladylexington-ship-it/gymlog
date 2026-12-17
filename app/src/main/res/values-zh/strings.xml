@@ -124,6 +124,8 @@
     <string name="cd_dismiss_timer">关闭计时器</string>
     <string name="notification_channel_name">组间休息计时</string>
     <string name="notification_channel_description">组间休息时的倒计时提醒</string>
+    <string name="notification_complete_channel_name">休息结束提醒</string>
+    <string name="notification_complete_channel_description">组间休息倒计时结束时的声音与震动提醒</string>
     <string name="notification_timer_title">组间休息</string>
     <string name="notification_timer_text">正在组间休息</string>
     <string name="notification_timer_complete_title">休息结束</string>

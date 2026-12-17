@@ -125,6 +125,8 @@
     <string name="cd_dismiss_timer">Dismiss timer</string>
     <string name="notification_channel_name">Rest Timer</string>
     <string name="notification_channel_description">Countdown during rest between sets</string>
+    <string name="notification_complete_channel_name">Rest Complete Alert</string>
+    <string name="notification_complete_channel_description">Sound and vibration alert when rest timer finishes</string>
     <string name="notification_timer_title">Rest Timer</string>
     <string name="notification_timer_text">Rest between sets</string>
     <string name="notification_timer_complete_title">Rest Complete</string>
