@@ -71,6 +71,9 @@
     <string name="field_distance_m">Distance (m)</string>
     <string name="field_duration_minutes">Duration (minutes)</string>
     <string name="field_level_optional">Level (optional)</string>
+    <string name="field_rest_seconds_optional">Rest timer (sec, optional)</string>
+    <string name="field_rest_seconds_hint">Leave blank for default (%1$ds)</string>
+    <string name="exercise_rest_subtitle">Rest: %1$ds</string>
 
     <!-- Workouts / Templates -->
     <string name="workouts_title">Workouts</string>
@@ -142,6 +145,9 @@
 
     <!-- Settings & Backup -->
     <string name="settings_title">Settings</string>
+    <string name="settings_rest_timer_heading">Rest Timer</string>
+    <string name="settings_rest_timer_description">Default countdown after each set when an exercise has no custom rest time.</string>
+    <string name="settings_default_rest_field">Default rest (seconds)</string>
     <string name="settings_backup_heading">Backup</string>
     <string name="settings_backup_description">Save all your exercises, workouts and history to a file, or restore from one. Importing replaces everything on this device.</string>
     <string name="action_export_data">Export data</string>

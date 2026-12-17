@@ -28,7 +28,7 @@ import com.gymlog.app.R
 fun RestTimerBottomBar(
     remainingSeconds: Int,
     totalSeconds: Int,
-    onExtend: () -> Unit,
+    onExtend: (Int) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -64,9 +64,12 @@ fun RestTimerBottomBar(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
-                    TextButton(onClick = onExtend) {
-                        Text("+1:30")
+                    Spacer(modifier = Modifier.width(8.dp))
+                    TextButton(onClick = { onExtend(30) }) {
+                        Text("+30s")
+                    }
+                    TextButton(onClick = { onExtend(60) }) {
+                        Text("+1:00")
                     }
                 } else {
                     Text(

@@ -70,6 +70,9 @@
     <string name="field_distance_m">距离 (米)</string>
     <string name="field_duration_minutes">时长 (分钟)</string>
     <string name="field_level_optional">阻力/档位 (选填)</string>
+    <string name="field_rest_seconds_optional">组间休息 (秒，选填)</string>
+    <string name="field_rest_seconds_hint">留空则使用全局默认 (%1$d 秒)</string>
+    <string name="exercise_rest_subtitle">组间休息：%1$d 秒</string>
 
     <!-- Workouts / Templates -->
     <string name="workouts_title">训练计划</string>
@@ -141,6 +144,9 @@
 
     <!-- Settings & Backup -->
     <string name="settings_title">设置</string>
+    <string name="settings_rest_timer_heading">组间休息</string>
+    <string name="settings_rest_timer_description">当动作未单独设置休息时间时，每组完成后将默认使用此倒计时。</string>
+    <string name="settings_default_rest_field">默认休息时长 (秒)</string>
     <string name="settings_backup_heading">数据备份</string>
     <string name="settings_backup_description">将你的所有动作、训练计划和历史记录导出为备份文件，或从备份文件恢复。导入备份会覆盖本机当前的所有数据。</string>
     <string name="action_export_data">导出数据</string>

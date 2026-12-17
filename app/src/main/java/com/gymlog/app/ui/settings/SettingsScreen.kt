@@ -7,18 +7,25 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -28,6 +35,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -36,9 +44,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.gymlog.app.R
 import com.gymlog.app.data.GymLogDatabase
+import com.gymlog.app.data.RestTimerPreferences
 import com.gymlog.app.data.backup.BackupService
 import com.gymlog.app.data.backup.DataReplaced
 import com.gymlog.app.data.backup.ImportPreview
@@ -73,6 +83,9 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
     // The picked file survives rotation; its preview (not saveable) is rebuilt from it.
     var pickedUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var pendingImport by remember { mutableStateOf<ImportPreview?>(null) }
+    var defaultRestSeconds by remember { mutableIntStateOf(RestTimerPreferences.getDefaultRestSeconds(context)) }
+    var restSecondsText by remember { mutableStateOf(defaultRestSeconds.toString()) }
+    val restPresets = listOf(60, 90, 120, 180)
 
     // Runs [work] off the main thread with the buttons disabled; its result or error goes to
     // the snackbar. A null result means "nothing to announce" (e.g. the confirm dialog opened).
@@ -161,9 +174,54 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
-            modifier = Modifier.padding(padding).padding(16.dp).fillMaxWidth(),
+            modifier = Modifier
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
+                .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Text(stringResource(R.string.settings_rest_timer_heading), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.settings_rest_timer_description),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                restPresets.forEach { preset ->
+                    FilterChip(
+                        selected = defaultRestSeconds == preset,
+                        onClick = {
+                            defaultRestSeconds = preset
+                            restSecondsText = preset.toString()
+                            RestTimerPreferences.setDefaultRestSeconds(context, preset)
+                        },
+                        label = { Text("${preset}s") },
+                    )
+                }
+            }
+            val parsedCustomRest = restSecondsText.trim().toIntOrNull()
+            val isCustomRestValid = parsedCustomRest != null &&
+                parsedCustomRest in RestTimerPreferences.MIN_REST_SECONDS..RestTimerPreferences.MAX_REST_SECONDS
+            OutlinedTextField(
+                value = restSecondsText,
+                onValueChange = { newText ->
+                    restSecondsText = newText
+                    val parsed = newText.trim().toIntOrNull()
+                    if (parsed != null && parsed in RestTimerPreferences.MIN_REST_SECONDS..RestTimerPreferences.MAX_REST_SECONDS) {
+                        defaultRestSeconds = parsed
+                        RestTimerPreferences.setDefaultRestSeconds(context, parsed)
+                    }
+                },
+                label = { Text(stringResource(R.string.settings_default_rest_field)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                isError = !isCustomRestValid,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             Text(stringResource(R.string.settings_backup_heading), style = MaterialTheme.typography.titleMedium)
             Text(
                 stringResource(R.string.settings_backup_description),

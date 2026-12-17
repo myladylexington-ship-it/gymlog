@@ -45,10 +45,12 @@ import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.ExerciseSet
 import com.gymlog.app.data.ExerciseType
 import com.gymlog.app.data.GymLogDatabase
+import com.gymlog.app.data.RestTimerPreferences
 import com.gymlog.app.data.SessionStatus
 import com.gymlog.app.data.SetStatus
 import com.gymlog.app.data.WorkoutSession
 import com.gymlog.app.data.displayName
+import com.gymlog.app.data.resolveRestSeconds
 import com.gymlog.app.data.suggestWeight
 import com.gymlog.app.service.RestTimerService
 import com.gymlog.app.watch.PebbleBridge
@@ -71,6 +73,7 @@ fun ActiveWorkoutScreen(
     val workoutDao = db.workoutDao()
     val exerciseDao = db.exerciseDao()
     val scope = rememberCoroutineScope()
+    val defaultRestSeconds = remember { RestTimerPreferences.getDefaultRestSeconds(context) }
 
     var sessionId by remember { mutableStateOf<Long?>(null) }
     val workoutState = remember { ActiveWorkoutState() }
@@ -308,8 +311,8 @@ fun ActiveWorkoutScreen(
                         RestTimerBottomBar(
                             remainingSeconds = timerState.remainingSeconds,
                             totalSeconds = timerState.totalSeconds,
-                            onExtend = {
-                                RestTimerService.extend(context, 90)
+                            onExtend = { deltaSeconds ->
+                                RestTimerService.extend(context, deltaSeconds)
                             },
                             onDismiss = {
                                 RestTimerService.stop(context)
@@ -381,7 +384,8 @@ fun ActiveWorkoutScreen(
                             scope.launch { sessionDao.updateSet(updatedSet) }
                             ActiveWorkoutStore.applyExternalSetUpdate(updatedSet)
                             if (updatedSet.status != SetStatus.PENDING) {
-                                sessionId?.let { RestTimerService.start(context, 90, it) }
+                                val restSeconds = resolveRestSeconds(exercise.restSeconds, defaultRestSeconds)
+                                sessionId?.let { RestTimerService.start(context, restSeconds, it) }
                             } else {
                                 // Timer transitions push on their own; plain edits (reps/weight) don't.
                                 pushWatchContext()
@@ -445,8 +449,10 @@ fun ActiveWorkoutScreen(
                     scope.launch { sessionDao.updateSet(updatedSet) }
                     ActiveWorkoutStore.applyExternalSetUpdate(updatedSet)
 
-                    // Auto-start rest timer
-                    sessionId?.let { RestTimerService.start(context, 90, it) }
+                    // Auto-start rest timer (per-exercise override, falling back to global default)
+                    val exercise = workoutState.exercises.firstOrNull { it.id == info.exerciseId }
+                    val restSeconds = resolveRestSeconds(exercise?.restSeconds, defaultRestSeconds)
+                    sessionId?.let { RestTimerService.start(context, restSeconds, it) }
 
                     selectedSetInfo = null
                 },

@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -49,6 +51,7 @@ import com.gymlog.app.data.CardioFixedDimension
 import com.gymlog.app.data.Exercise
 import com.gymlog.app.data.ExerciseType
 import com.gymlog.app.data.GymLogDatabase
+import com.gymlog.app.data.RestTimerPreferences
 import com.gymlog.app.data.displayName
 import kotlinx.coroutines.launch
 
@@ -132,8 +135,10 @@ fun ExerciseListScreen(onExerciseClick: (Long) -> Unit) {
     }
 
     if (showAddDialog || editingExercise != null) {
+        val defaultRestSeconds = RestTimerPreferences.getDefaultRestSeconds(context)
         ExerciseDialog(
             existing = editingExercise,
+            defaultRestSeconds = defaultRestSeconds,
             onDismiss = {
                 showAddDialog = false
                 editingExercise = null
@@ -159,6 +164,9 @@ private fun ExerciseRow(
 ) {
     ListItem(
         headlineContent = { Text(exercise.displayName()) },
+        supportingContent = exercise.restSeconds?.let { sec ->
+            { Text(stringResource(R.string.exercise_rest_subtitle, sec)) }
+        },
         modifier = Modifier.clickable(onClick = onClick),
         trailingContent = {
             Row {
@@ -176,6 +184,7 @@ private fun ExerciseRow(
 @Composable
 private fun ExerciseDialog(
     existing: Exercise? = null,
+    defaultRestSeconds: Int = RestTimerPreferences.DEFAULT_REST_SECONDS,
     onDismiss: () -> Unit,
     onConfirm: (Exercise) -> Unit
 ) {
@@ -201,17 +210,23 @@ private fun ExerciseDialog(
     var distanceDisplayKm by remember { mutableStateOf(existing?.distanceDisplayKm ?: true) }
     var levelText by remember { mutableStateOf(existing?.level?.toString() ?: "") }
     var incrementText by remember { mutableStateOf(existing?.weightIncrementKg?.toString() ?: "2.5") }
+    var restSecondsText by remember { mutableStateOf(existing?.restSeconds?.toString() ?: "") }
 
     fun parsedIncrement(): Double? = incrementText.toDoubleOrNull()?.takeIf { it > 0 }
+    fun parsedRestSeconds(): Int? = restSecondsText.trim().takeIf { it.isNotEmpty() }?.toIntOrNull()
+    val isRestValid = restSecondsText.isBlank() ||
+        (parsedRestSeconds()?.let { it in RestTimerPreferences.MIN_REST_SECONDS..RestTimerPreferences.MAX_REST_SECONDS } == true)
 
     fun buildExercise(): Exercise {
         val id = existing?.id ?: 0L
+        val customRest = parsedRestSeconds()?.takeIf { it in RestTimerPreferences.MIN_REST_SECONDS..RestTimerPreferences.MAX_REST_SECONDS }
         if (selectedType == ExerciseType.WEIGHT) {
             return Exercise(
                 id = id,
                 name = name.trim(),
                 type = ExerciseType.WEIGHT,
-                weightIncrementKg = parsedIncrement() ?: 2.5
+                weightIncrementKg = parsedIncrement() ?: 2.5,
+                restSeconds = customRest
             )
         }
         val rawValue = fixedValueText.toIntOrNull()
@@ -228,7 +243,8 @@ private fun ExerciseDialog(
             cardioFixedDimension = fixedDimension,
             fixedValue = fixedValue,
             level = levelText.toIntOrNull(),
-            distanceDisplayKm = distanceDisplayKm
+            distanceDisplayKm = distanceDisplayKm,
+            restSeconds = customRest
         )
     }
 
@@ -245,7 +261,7 @@ private fun ExerciseDialog(
             )
         },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -365,10 +381,24 @@ private fun ExerciseDialog(
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = restSecondsText,
+                    onValueChange = { restSecondsText = it },
+                    label = { Text(stringResource(R.string.field_rest_seconds_optional)) },
+                    supportingText = {
+                        Text(stringResource(R.string.field_rest_seconds_hint, defaultRestSeconds))
+                    },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    isError = !isRestValid,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         },
         confirmButton = {
-            val isValid = name.isNotBlank() && when (selectedType) {
+            val isValid = name.isNotBlank() && isRestValid && when (selectedType) {
                 ExerciseType.WEIGHT -> parsedIncrement() != null
                 ExerciseType.CARDIO -> fixedValueText.toIntOrNull() != null
             }

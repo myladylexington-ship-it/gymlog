@@ -15,7 +15,8 @@ data class Exercise(
     @ColumnInfo(defaultValue = "0")
     val distanceDisplayKm: Boolean = false,
     @ColumnInfo(defaultValue = "2.5")
-    val weightIncrementKg: Double = 2.5
+    val weightIncrementKg: Double = 2.5,
+    val restSeconds: Int? = null
 )
 
 fun Exercise.displayName(): String {

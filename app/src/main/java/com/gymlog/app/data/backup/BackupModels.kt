@@ -49,6 +49,7 @@ data class ExerciseDto(
     val level: Int? = null,
     val distanceDisplayKm: Boolean = false,
     val weightIncrementKg: Double = 2.5,
+    val restSeconds: Int? = null,
 )
 
 @Serializable
@@ -95,7 +96,7 @@ fun BackupData.toFile(exportedAt: Instant, appVersion: String) = BackupFile(
     exportedAt = exportedAt.toString(),
     appVersion = appVersion,
     exercises = exercises.map {
-        ExerciseDto(it.id, it.name, it.type, it.cardioFixedDimension, it.fixedValue, it.level, it.distanceDisplayKm, it.weightIncrementKg)
+        ExerciseDto(it.id, it.name, it.type, it.cardioFixedDimension, it.fixedValue, it.level, it.distanceDisplayKm, it.weightIncrementKg, it.restSeconds)
     },
     workouts = workouts.map { WorkoutDto(it.id, it.name) },
     workoutExercises = workoutExercises.map {
@@ -115,7 +116,7 @@ fun BackupData.toFile(exportedAt: Instant, appVersion: String) = BackupFile(
 /** Throws [java.time.DateTimeException] if a date or instant string is malformed. */
 fun BackupFile.toData() = BackupData(
     exercises = exercises.map {
-        Exercise(it.id, it.name, it.type, it.cardioFixedDimension, it.fixedValue, it.level, it.distanceDisplayKm, it.weightIncrementKg)
+        Exercise(it.id, it.name, it.type, it.cardioFixedDimension, it.fixedValue, it.level, it.distanceDisplayKm, it.weightIncrementKg, it.restSeconds)
     },
     workouts = workouts.map { Workout(it.id, it.name) },
     workoutExercises = workoutExercises.map {
